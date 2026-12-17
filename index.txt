@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dự án nghề Thiết kế, Công nghệ 9</title>
+<meta name="claude:search" content="Trang cuộn bằng tiếng Việt thuyết trình dự án Công nghệ 9 tự đánh giá mức độ phù hợp với nghề thiết kế. Nền tối có quả cầu chấm xoay, chuyển sang trắng qua quầng sáng xanh, có trắc nghiệm và biểu đồ kết quả.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f5fb;--ink:#10142a;--card:#fff;--blue:#1d3bff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#10152a;--ink:#eef1ff;--card:#1b2240}}
+:root[data-theme=dark]{--paper:#10152a;--ink:#eef1ff;--card:#1b2240}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+section{padding:12vh max(1.25rem,calc(50% - 32rem))}
+h1,h2{font-weight:800;line-height:1.2;margin:0 0 1rem;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,8vw,6rem)}h2{font-size:clamp(1.7rem,4.5vw,3rem)}
+.hero,.end{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#05060c;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.hero h1,.hero p,.hero input{position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+input{font:400 16px "Be Vietnam Pro",sans-serif;width:min(22rem,100%);padding:.8rem 1.2rem;border-radius:99px;border:1px solid #fff8;background:#0008;color:#fff}
+.fade{height:70vh;padding:0;background:linear-gradient(#05060c,#05060c 10%,var(--blue) 50%,var(--paper))}
+.big{font-size:clamp(1.8rem,5vw,3.4rem);font-weight:800;line-height:1.35}
+.big span{opacity:.15;transition:opacity .25s}.big span.on{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:1rem;margin-top:2rem}
+.stat b{display:block;font-size:clamp(3.5rem,10vw,6rem);line-height:1.1;color:var(--blue)}
+.card{background:var(--card);border-radius:16px;padding:1.3rem;box-shadow:0 10px 30px #1d3bff1c}
+.track-wrap{padding:0;height:350vh;background:#071a8f;color:#fff}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.pin>h2{padding:0 6vw}
+.track{display:flex;width:max-content;will-change:transform}
+.step{width:80vw;max-width:34rem;margin-left:6vw;border-top:4px solid #fff;padding-top:1rem}
+.step:last-child{margin-right:6vw}
+.step i{display:block;font-style:normal;font-size:clamp(3rem,18vh,8rem);line-height:1.3}
+.road{margin:2rem 6vw 0;height:4px;background:#fff4}
+.road span{display:block;width:2.5rem;font-size:2rem;transform:translateY(-70%)}
+.q{padding:.8rem 0;border-bottom:1px solid #8884}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;max-width:22rem;margin-top:.4rem}
+button{font:600 1rem "Be Vietnam Pro",sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:inherit;cursor:pointer;touch-action:manipulation}
+button.sel{background:var(--blue);color:#fff}
+.bar{margin:1.2rem 0;font-weight:600}.bar div{height:14px;border-radius:9px;background:#8883;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:100%;transform-origin:left;transform:scaleX(0);transition:transform .8s}
+#next{position:fixed;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 1rem);background:var(--blue);color:#fff;border:1px solid #fff6;border-radius:12px 0 0 12px;padding:0 1rem;z-index:5}
+.js .r{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}.js .r.in{opacity:1;transform:none}
+.end{text-align:center;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.big span{opacity:1}}
+
+section:not(.hero,.fade,.track-wrap){position:relative;overflow:hidden}
+figure{margin:0}figure div{aspect-ratio:4/3;overflow:hidden;border-radius:18px;background:linear-gradient(135deg,#1d3bff,#ff6a5a)}
+img{width:100%;height:100%;object-fit:cover;animation:ken 9s ease-in-out infinite alternate}figcaption{font-size:.8rem;padding:.4rem}figcaption a{color:inherit}
+textarea{width:100%;margin-top:.5rem;font:400 16px "Be Vietnam Pro",sans-serif;background:transparent;color:inherit;border:1px solid #8886;border-radius:10px;padding:.6rem}
+.card{position:relative;overflow:hidden}.card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0000 35%,#6d8bff33 50%,#0000 65%);transform:translateX(-100%);pointer-events:none}.card.in::after{animation:shine 1.4s .5s}
+.js .r.v0{transform:translateY(60px)}.js .r.v1{transform:translateX(-60px)}.js .r.v2{transform:translateX(60px)}.js .r.v3{transform:scale(.6)}.js .r.v4{transform:scale(1.3)}.js .r.v5{transform:rotate(-8deg) translateY(40px)}.js .r.v6{transform:perspective(700px) rotateX(70deg)}.js .r.v7{transform:perspective(700px) rotateY(70deg)}.js .r.v8{transform:skewY(8deg) translateY(40px)}.js .r.v9{filter:blur(12px)}.js .r.v10{transform:translateY(-70px)}.js .r.v11{transform:rotate(12deg) scale(.7)}
+.js .r.in{opacity:1;transform:none;filter:none}
+.fl{position:absolute;font-style:normal;font-size:1.6rem;opacity:.22;pointer-events:none;animation:fl 6s ease-in-out infinite alternate paused}.live .fl{animation-play-state:running}
+.w{display:inline-block;animation:drop .8s both cubic-bezier(.3,1.5,.5,1)}
+.marq{overflow:hidden;white-space:nowrap;background:var(--blue);color:#fff;font-weight:800;font-size:1.6rem;padding:.6rem 0}.marq span{display:inline-block;animation:run 18s linear infinite}.marq.rev span{animation-direction:reverse}
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;background:#ff6a5a;transform-origin:left;transform:scaleX(0);z-index:9}
+#next{animation:pulse 2s infinite}.step i{animation:bob 2s ease-in-out infinite alternate}.stat b{animation:breathe 3s ease-in-out infinite alternate}.road span{font-size:2rem}
+h2.r.in{text-shadow:0 0 24px #1d3bff44}.rip{position:fixed;width:20px;height:20px;margin:-10px;border:2px solid #ff6a5a;border-radius:50%;pointer-events:none;animation:rip .6s forwards;z-index:9}
+@keyframes ken{to{transform:scale(1.18) translate(2%,-2%)}}@keyframes shine{to{transform:translateX(100%)}}@keyframes fl{to{transform:translate(30px,-50px) rotate(200deg)}}@keyframes drop{from{opacity:0;transform:translateY(-80px) rotate(8deg)}}@keyframes run{to{transform:translateX(-50%)}}@keyframes pulse{50%{box-shadow:0 0 0 10px #1d3bff33}}@keyframes bob{to{transform:translateY(-14px)}}@keyframes breathe{to{opacity:.65}}@keyframes rip{to{transform:scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+button:disabled{color:inherit;opacity:1;cursor:default}button.sel:disabled{color:#fff}.made{font-size:.85rem;opacity:.7;position:relative}
+#result{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;text-align:center}
+#result .bar{display:flex;flex-direction:column;align-items:center;margin:0}
+#result .bar div{width:min(100%,4.5rem);height:16rem;display:flex;align-items:flex-end;border-radius:10px}
+#result .bar i{width:100%;height:100%;transform-origin:bottom;transform:scaleY(0);transition:transform 1.5s cubic-bezier(.2,.8,.2,1);background:linear-gradient(#ff6a5a,#1d3bff)}
+#result .bar b{font-size:1.3rem}#result .bar span{font-size:.8rem;line-height:1.3;margin-top:.4rem}
+textarea[readonly]{resize:none;pointer-events:none}
+.hero.away .w{animation:none;opacity:0}
+#intro{position:fixed;inset:0;z-index:99;background:#000;transition:opacity .5s;cursor:pointer}#intro.out{opacity:0;pointer-events:none}
+.intro-run body *:not(#intro){animation-play-state:paused!important}
+section:not(.fade){isolation:isolate}
+section:not(.hero,.fade,.track-wrap,.end){background:radial-gradient(circle at 0 15%,#1d3bff38,transparent 45%),radial-gradient(circle at 100% 85%,#ff6a5a30,transparent 45%)}
+img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.2;animation:none;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.hero img.bg,.end img.bg,.pin img.bg{opacity:.28}
+</style>
+</head>
+<body>
+<section class="hero stop">
+<canvas id="globe" aria-hidden="true"></canvas>
+<h1>Từ ý tưởng<br>đến sản phẩm</h1>
+<p>Em có phù hợp với nghề Thiết kế trong lĩnh vực kĩ thuật, công nghệ?</p>
+<p><b>Học sinh: haidang 9a4</b></p>
+</section>
+<div class="marq" aria-hidden="true"><span>Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ </span></div>
+<section class="fade" aria-hidden="true"></section>
+<section class="stop">
+<p class="big" id="words">Dự án này giúp em hiểu bản thân, tìm hiểu nghề nghiệp và chọn hướng đi phù hợp sau lớp 9.</p>
+<div class="grid">
+<div class="stat r"><b data-n="4">4</b>yếu tố tự đánh giá</div>
+<div class="stat r"><b data-n="8">8</b>câu hỏi trắc nghiệm</div>
+<div class="stat r"><b data-n="4">4</b>nghề để so sánh</div>
+</div>
+</section>
+<section class="stop"><h2 class="r">Vì sao em tìm hiểu nghề này?</h2><p class="r">Chọn nghề sớm giúp em biết mình cần học gì và tránh chọn theo số đông.</p><div class="grid"><div class="card r"><b>Hiểu mình</b><br>Biết sở thích, điểm mạnh và điểm còn yếu.</div><div class="card r"><b>Hiểu nghề</b><br>Biết công việc thật, yêu cầu và con đường học.</div><div class="card r"><b>Chọn hướng</b><br>Lên kế hoạch cụ thể sau lớp 9.</div></div></section>
+<section class="stop"><h2 class="r">Nghề thiết kế là gì?</h2><p class="r">Người làm thiết kế kĩ thuật, công nghệ biến nhu cầu thành bản vẽ, mô hình và sản phẩm dùng được, vừa đẹp, vừa an toàn, vừa tiết kiệm.</p><div class="grid"><figure class="r"><div><img loading="lazy" alt="Bàn vẽ kĩ thuật" src="https://commons.wikimedia.org/wiki/Special:FilePath/Drafting_table.jpg?width=900" onerror="this.remove()"></div><figcaption>Bàn vẽ kĩ thuật · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Drafting_table.jpg">nguồn ảnh</a></figcaption></figure><figure class="r"><div><img loading="lazy" alt="Bản vẽ thiết kế" src="https://commons.wikimedia.org/wiki/Special:FilePath/Engineering_design_drawings.jpg?width=900" onerror="this.remove()"></div><figcaption>Bản vẽ thiết kế · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Engineering_design_drawings.jpg">nguồn ảnh</a></figcaption></figure></div></section>
+<section class="stop"><h2 class="r">Các hướng thiết kế</h2><p class="r">Cùng là thiết kế nhưng mỗi hướng tạo ra một loại sản phẩm.</p><div class="grid"><figure class="r"><div><img loading="lazy" alt="Mô hình nhà" src="https://commons.wikimedia.org/wiki/Special:FilePath/3d_house_model.jpg?width=900" onerror="this.remove()"></div><figcaption>Mô hình nhà · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:3d_house_model.jpg">nguồn ảnh</a></figcaption></figure><figure class="r"><div><img loading="lazy" alt="Mô hình quy hoạch in 3D" src="https://commons.wikimedia.org/wiki/Special:FilePath/3D_Printed_Villa_Master_Plan_Scale_Model.jpg?width=900" onerror="this.remove()"></div><figcaption>Mô hình quy hoạch in 3D · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:3D_Printed_Villa_Master_Plan_Scale_Model.jpg">nguồn ảnh</a></figcaption></figure></div><div class="grid"><div class="card r"><b>Cơ khí</b><br>Chi tiết máy, dụng cụ, thiết bị.</div><div class="card r"><b>Kiến trúc, xây dựng</b><br>Nhà ở, trường học, cầu đường.</div><div class="card r"><b>Sản phẩm</b><br>Đồ gia dụng, đồ chơi, xe.</div><div class="card r"><b>Điện tử</b><br>Mạch điện, thiết bị thông minh.</div><div class="card r"><b>Đồ họa</b><br>Giao diện, biển hiệu, bao bì.</div><div class="card r"><b>Nội thất</b><br>Bàn ghế, không gian sống và học.</div></div></section>
+<section class="stop">
+<h2>Nghề em chọn: Thiết kế</h2>
+<div class="grid">
+<div class="card r"><b>Công việc</b><br>Lên ý tưởng, vẽ bản thiết kế, dựng mô hình, thử nghiệm và cải tiến sản phẩm.</div>
+<div class="card r"><b>Năng lực cần có</b><br>Sáng tạo, cẩn thận, tưởng tượng không gian, dùng máy tính tốt.</div>
+<div class="card r"><b>Con đường học</b><br>THPT rồi cao đẳng, đại học; hoặc trung cấp, giáo dục nghề nghiệp.</div>
+</div>
+</section>
+<section class="track-wrap stop">
+<div class="pin">
+<h2>Một sản phẩm ra đời</h2>
+<div class="track">
+<div class="step"><i>💡</i><h2>Ý tưởng</h2><p>Tìm hiểu người dùng cần gì.</p></div>
+<div class="step"><i>✏️</i><h2>Phác thảo</h2><p>Vẽ nhiều phương án rồi chọn.</p></div>
+<div class="step"><i>📐</i><h2>Mô hình</h2><p>Dựng mẫu đúng kích thước.</p></div>
+<div class="step"><i>🚀</i><h2>Hoàn thiện</h2><p>Thử nghiệm, sửa lỗi, đưa vào dùng.</p></div>
+</div>
+<div class="road"><span aria-hidden="true">✏️</span></div>
+</div>
+</section>
+<section class="stop"><h2 class="r">Công cụ và nơi làm việc</h2><p class="r">Người thiết kế làm việc ở văn phòng, xưởng mẫu, nhà máy hoặc công trường.</p><div class="grid"><figure class="r"><div><img loading="lazy" alt="Máy tính dùng để vẽ CAD" src="https://commons.wikimedia.org/wiki/Special:FilePath/Home-made_CAD_workstation.jpg?width=900" onerror="this.remove()"></div><figcaption>Máy tính dùng để vẽ CAD · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Home-made_CAD_workstation.jpg">nguồn ảnh</a></figcaption></figure><figure class="r"><div><img loading="lazy" alt="Máy in 3D" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ultimaker_3D_Printer_%2816656068207%29.jpg?width=900" onerror="this.remove()"></div><figcaption>Máy in 3D · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ultimaker_3D_Printer_%2816656068207%29.jpg">nguồn ảnh</a></figcaption></figure><figure class="r"><div><img loading="lazy" alt="Người vẽ kĩ thuật" src="https://commons.wikimedia.org/wiki/Special:FilePath/Drafter_at_work.jpg?width=900" onerror="this.remove()"></div><figcaption>Người vẽ kĩ thuật · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Drafter_at_work.jpg">nguồn ảnh</a></figcaption></figure></div><div class="grid"><div class="card r"><b>Vẽ tay</b><br>Phác nhanh ý tưởng.</div><div class="card r"><b>Phần mềm CAD</b><br>Vẽ 2D và dựng 3D chính xác.</div><div class="card r"><b>Máy in 3D</b><br>Tạo mẫu thử nhanh.</div></div></section>
+<section class="stop"><h2 class="r">Quy trình thiết kế kĩ thuật</h2><p class="r">Thiết kế là một vòng lặp: thử chưa đạt thì quay lại sửa.</p><div class="grid"><figure class="r"><div><img loading="lazy" alt="Tạo mẫu bằng in 3D" src="https://commons.wikimedia.org/wiki/Special:FilePath/FZU_3Dprinting_1.jpg?width=900" onerror="this.remove()"></div><figcaption>Tạo mẫu bằng in 3D · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:FZU_3Dprinting_1.jpg">nguồn ảnh</a></figcaption></figure></div><div class="grid"><div class="card r"><b>Bước 1</b><br>Xác định vấn đề cần giải quyết.</div><div class="card r"><b>Bước 2</b><br>Tìm hiểu các sản phẩm đã có.</div><div class="card r"><b>Bước 3</b><br>Đề xuất và chọn giải pháp.</div><div class="card r"><b>Bước 4</b><br>Chế tạo mẫu.</div><div class="card r"><b>Bước 5</b><br>Thử nghiệm, đánh giá, điều chỉnh.</div></div></section>
+<section class="stop"><h2 class="r">Phẩm chất và năng lực</h2><p class="r">Đây là những điều em dùng để đối chiếu với bản thân.</p><div class="grid"><div class="card r"><b>Sáng tạo</b><br>Nghĩ ra nhiều cách làm.</div><div class="card r"><b>Cẩn thận</b><br>Sai một kích thước có thể hỏng sản phẩm.</div><div class="card r"><b>Không gian</b><br>Hình dung vật thể từ bản vẽ.</div><div class="card r"><b>Toán và Công nghệ</b><br>Tính toán, đọc bản vẽ.</div><div class="card r"><b>Giao tiếp</b><br>Trình bày, lắng nghe góp ý.</div><div class="card r"><b>Kiên trì</b><br>Sửa nhiều lần đến khi đạt.</div></div></section>
+<section class="stop"><h2 class="r">Thuận lợi và thử thách</h2><p class="r">Nghề nào cũng có hai mặt.</p><div class="grid"><div class="card r"><b>Thuận lợi</b><br>Được tạo ra sản phẩm thật; dùng được ở nhiều ngành.</div><div class="card r"><b>Thử thách</b><br>Phải sửa nhiều; có lúc gấp thời hạn; cần học công cụ mới liên tục.</div></div></section>
+<section class="stop"><h2 class="r">Cơ sở lí thuyết</h2><p class="r">Theo Holland có sáu nhóm: Kĩ thuật, Nghiên cứu, Nghệ thuật, Xã hội, Quản lí, Nghiệp vụ. Thiết kế thường gần với nhóm Kĩ thuật và Nghệ thuật.</p><div class="grid"><div class="card r"><b>Rễ cây nghề nghiệp</b><br>Sở thích, khả năng, cá tính, giá trị nghề nghiệp.</div><div class="card r"><b>Quả cây nghề nghiệp</b><br>Cơ hội việc làm, thu nhập, sự tôn trọng.</div></div></section>
+<section class="stop">
+<h2>Em tự đánh giá</h2>
+<p>Dựa trên sở thích, năng lực, tính cách và hoàn cảnh. Điểm em tự chấm, từ 1 (không đúng) đến 5 (rất đúng).</p>
+<div class="card" id="quiz"></div>
+</section>
+<section class="stop">
+<h2>Mức độ phù hợp</h2>
+<div class="card" id="result"></div>
+<p>Kết quả chỉ để tham khảo, em nên trao đổi thêm với thầy cô và gia đình.</p>
+</section>
+<section class="stop"><h2 class="r">Em nhìn lại bản thân</h2><div class="grid"><label class="card r"><b>Điểm mạnh</b><textarea rows="5" readonly tabindex="-1">Em làm khá ổn việc sửa lỗi và giải quyết vấn đề.</textarea></label><label class="card r"><b>Điều cần cải thiện</b><textarea rows="5" readonly tabindex="-1">Em cần bớt trì hoãn trong công việc và chịu khó học thêm những điều mới.</textarea></label><label class="card r"><b>Kết luận của em</b><textarea rows="5" readonly tabindex="-1">IDK NIGA NIGA.</textarea></label></div></section>
+<section class="stop">
+<h2>Kế hoạch của em</h2>
+<div class="grid">
+<div class="card r"><b>Lớp 9</b><br>Học tốt Toán, Công nghệ, Tin học.</div>
+<div class="card r"><b>Cấp 3</b><br>Làm quen phần mềm thiết kế, tham gia các diễn đàn để tìm hiểu thêm nhiều cách mới.</div>
+<div class="card r"><b>Sau này</b><br>Học ngành thiết kế, làm hồ sơ các sản phẩm của mình.</div>
+</div>
+</section>
+<section class="stop"><h2 class="r">Con đường học sau lớp 9</h2><p class="r">Có nhiều lối đi, em chọn theo sức học và hoàn cảnh.</p><div class="grid"><div class="card r"><b>Hướng 1</b><br>THPT, sau đó đại học hoặc cao đẳng ngành thiết kế.</div><div class="card r"><b>Hướng 2</b><br>Trung cấp, giáo dục nghề nghiệp, vừa học nghề vừa học văn hóa.</div><div class="card r"><b>Học thêm</b><br>Tham gia các khoá học thêm và các câu lạc bộ liên quan.</div></div></section>
+<div class="marq rev" aria-hidden="true"><span>Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ Ý TƯỞNG ✦ PHÁC THẢO ✦ MÔ HÌNH ✦ SẢN PHẨM ✦ </span></div>
+<section class="end stop"><h1>Cảm ơn<br>thầy cô và các bạn</h1><p class="made">made with ❤️ by haidang x claude</p></section>
+<button id="next">Tiếp ↓</button>
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Quả cầu chấm xoay
+const c=$('#globe'),g=c.getContext('2d');
+const pts=Array.from({length:700},(_,i)=>{const y=1-2*(i+.5)/700,q=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*q,y,Math.sin(a)*q]});
+let W,H,seen=true,raf=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);draw(0)}
+function draw(t){
+const R=Math.min(W,H)*.55,cx=W>700?W*.8:W*.75,cy=W>700?H*.5:H*.82,a=t/6000;
+g.clearRect(0,0,W,H);
+const glow=g.createRadialGradient(cx,cy,R*.85,cx,cy,R*1.3);
+glow.addColorStop(0,'#05060c00');glow.addColorStop(.3,'#1d3bffcc');glow.addColorStop(.5,'#ff4a3d55');glow.addColorStop(1,'#05060c00');
+g.fillStyle=glow;g.fillRect(0,0,W,H);
+g.fillStyle='#05060c';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();
+for(const[x,y,z]of pts){const rx=x*Math.cos(a)-z*Math.sin(a),rz=x*Math.sin(a)+z*Math.cos(a);if(rz<0)continue;g.fillStyle=`rgba(170,190,255,${.2+rz*.7})`;g.fillRect(cx+rx*R,cy+y*R,2,2)}
+}
+function loop(t){if(!window.introCover)draw(t);raf=seen&&!calm?requestAnimationFrame(loop):0}
+size();raf=requestAnimationFrame(loop);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!raf)raf=requestAnimationFrame(loop)}).observe(c);
+
+// Chữ sáng dần và đoạn cuộn ngang
+const p=$('#words');p.innerHTML=p.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+const spans=[...p.children],wrap=$('.track-wrap'),pin=$('.pin'),track=$('.track'),pen=$('.road span'),road=$('.road');
+let busy=false;
+function onScroll(){
+busy=false;
+const r=p.getBoundingClientRect(),n=(innerHeight*.85-r.top)/(innerHeight*.45)*spans.length;
+spans.forEach((s,i)=>s.classList.toggle('on',i<n));
+const k=Math.min(1,Math.max(0,-wrap.getBoundingClientRect().top/(wrap.offsetHeight-pin.offsetHeight)));
+track.style.transform=`translate3d(${-k*Math.max(0,track.offsetWidth-pin.clientWidth)}px,0,0)`;
+pen.style.transform=`translate3d(${k*(road.clientWidth-40)}px,-70%,0)`;
+}
+function ask(){if(!busy){busy=true;requestAnimationFrame(onScroll)}}
+addEventListener('scroll',ask,{passive:true});
+addEventListener('resize',()=>{size();ask()});
+onScroll();
+
+// Số chạy lên hoặc xuống
+const anims=new Map();
+function countTo(el,to,suf,delay){
+cancelAnimationFrame(anims.get(el));const from=parseInt(el.textContent)||0;let s;
+const tick=t=>{s??=t+delay;const k=Math.min(1,Math.max(0,(t-s)/1200));el.textContent=Math.round(from+(to-from)*k)+suf;if(k<1)anims.set(el,requestAnimationFrame(tick))};
+anims.set(el,requestAnimationFrame(tick))}
+
+// Trắc nghiệm
+const jobs=['Thiết kế','Cơ khí','Điện, điện tử','Công nghệ thông tin'];
+const Q=[['Em thích vẽ, phác thảo ý tưởng',[3,1,0,1]],['Em hình dung tốt hình khối',[3,2,1,1]],['Em thích tháo lắp, sửa đồ vật',[1,3,2,0]],['Em tò mò về mạch điện, thiết bị',[0,1,3,1]],['Em thích dùng máy tính, lập trình',[1,0,1,3]],['Em hay nghĩ ra cách làm mới',[3,1,1,2]],['Em cẩn thận, chú ý chi tiết',[2,2,3,2]],['Gia đình ủng hộ em theo ngành kĩ thuật',[1,1,1,1]]];
+const ans=[4,4,5,5,4,4,4,3];
+$('#result').innerHTML=jobs.map(j=>'<div class="bar"><b>0%</b><div><i></i></div><span>'+j+'</span></div>').join('');
+function score(show){
+$$('.bar').forEach((el,j)=>{
+const max=Q.reduce((s,q)=>s+q[1][j]*4,0),got=Q.reduce((s,q,i)=>s+q[1][j]*(ans[i]-1),0),v=Math.round(got/max*100);
+const i=el.querySelector('i');i.style.transitionDelay=j*.15+'s';i.style.transform=`scaleY(${show?v/100:0})`;
+countTo(el.querySelector('b'),show?v:0,'%',j*150)})}
+Q.forEach(([t],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=t+'<div class="opts"></div>';
+for(let v=1;v<=5;v++){const b=document.createElement('button');b.type='button';b.textContent=v;if(v===ans[i])b.className='sel';b.disabled=true;
+b.onclick=()=>{ans[i]=v;[...b.parentNode.children].forEach(x=>x.classList.toggle('sel',x===b));score()};d.lastChild.append(b)}
+$('#quiz').append(d)});
+
+// Chuyển phần khi thuyết trình
+$('#next').onclick=()=>{const s=$$('.stop').find(e=>e.getBoundingClientRect().top>20);s?s.scrollIntoView():scrollTo(0,0)};
+
+// Thêm hiệu ứng
+$$('.r').forEach((e,i)=>{if(!e.matches('.card'))e.classList.add('v'+i%12)});
+$$('.grid').forEach(g=>[...g.querySelectorAll(':scope>.card')].forEach((e,i)=>e.classList.add('v'+[10,11,0][i%3])));
+const icons=['✏️','📐','💡','⚙️','✋😎🤚𝐒𝐈𝐆𝐌𝐀 🤫🧏‍♂️','📏','🤖','🫪'];
+const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)));
+$$('section:not(.hero,.fade,.track-wrap)').forEach((s,n)=>{for(let i=0;i<5;i++){const f=document.createElement('i');f.className='fl';f.textContent=icons[(n+i)%8];f.setAttribute('aria-hidden','true');f.style.cssText=`left:${(i*23+n*7)%92}%;top:${(i*37+n*13)%90}%;animation-delay:${-i}s`;s.append(f)}live.observe(s)});
+const h1=$('.hero h1');h1.innerHTML=h1.textContent&&'DỰ ÁN:|tự đánh giá mức độ phù hợp của bản thân với một số ngành nghề thuộc lĩnh vực kĩ thuật, công nghệ'.split('|').map((l,a)=>l.split(' ').map((w,b)=>`<span class="w" style="animation-delay:${(a*3+b)*.12}s">${w}</span>`).join(' ')).join('<br>');
+const bar=document.createElement('div');bar.id='prog';document.body.append(bar);
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+addEventListener('click',e=>{if(!e.clientX)return;const d=document.createElement('i');d.className='rip';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.append(d);setTimeout(()=>d.remove(),700)});
+// Cuộn xuống thì hiện, cuộn ngược thì chạy ngược. Đo theo bố cục nên không bị nhấp nháy
+const top0=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y-scrollY};
+let chart=false,waiting=false;
+function reveal(){
+waiting=false;
+$$('.r').forEach(e=>{const show=top0(e)<innerHeight*.85;if(show===e.classList.contains('in'))return;
+e.classList.toggle('in',show);const b=e.querySelector('[data-n]');if(b)countTo(b,show?+b.dataset.n:0,'',0)});
+const s=top0($('#result'))<innerHeight*.65;if(s!==chart){chart=s;score(s)}
+$('.hero').classList.toggle('away',scrollY>innerHeight*.6);
+}
+const askReveal=()=>{if(!waiting){waiting=true;requestAnimationFrame(reveal)}};
+addEventListener('scroll',askReveal,{passive:true});addEventListener('resize',askReveal);
+$$('[data-n]').forEach(b=>b.textContent='0');reveal();
+</script>
+<script>
+// Intro: chấm sáng, đường kẻ, sóng màu, vòng tròn rồi mở trang
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+history.scrollRestoration='manual';scrollTo(0,0);
+const root=document.documentElement,hero=document.querySelector('.hero'),box=document.createElement('div'),cv=document.createElement('canvas'),g=cv.getContext('2d');
+box.id='intro';box.append(cv);document.body.append(box);root.style.overflow='hidden';hero.classList.add('away');window.introCover=true;root.classList.add('intro-run');
+const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,1.5),cx=W/2,cy=H/2,R=Math.min(W,H)*.28;
+cv.width=W*d;cv.height=H*d;g.scale(d,d);
+const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-(-2*v+2)**3/2};
+let done=false,last,t=0,open=false;
+function show(){if(open)return;open=true;window.introCover=false;root.classList.remove('intro-run');box.style.background='transparent';hero.classList.remove('away')}
+function end(){if(done)return;done=true;show();root.style.overflow='';box.classList.add('out');setTimeout(()=>box.remove(),600)}
+box.onclick=end;
+const col=g.createLinearGradient(cx-R*2,cy-R,cx+R*2,cy+R);col.addColorStop(0,'#6a35d9');col.addColorStop(.5,'#ff6ac1');col.addColorStop(1,'#ffb300');
+function frame(now){
+if(done)return;
+// máy giật một nhịp thì hình vẫn đi tiếp từ từ, không nhảy cóc
+if(last!==undefined)t+=Math.min((now-last)/1000,1/30);last=now;
+g.clearRect(0,0,W,H);
+if(t<1.8){
+g.fillStyle='#000';g.fillRect(0,0,W,H);
+const s=4+22*ease(t/1.1);g.save();g.translate(cx,cy);g.rotate(ease(t/1.2)*Math.PI/2);g.fillStyle='#fff';
+g.fillRect(-s/2,-s/2,s,s);g.restore();
+g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,ease((t-1.2)/.6)*Math.hypot(W,H)/1.9,0,7);g.fill();
+}else{
+g.fillStyle='#fff';g.fillRect(0,0,W,H);
+const grow=ease((t-1.8)/.7),split=ease((t-2.4)/.7),m=ease((t-3.7)/1.2),e=1-ease((t-4.6)/1.1);
+const k2=ease((t-5.7)/1.3),full=Math.hypot(W,H)/2+40,hole=k2*full,base=R*.35;
+if(k2>0){show();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(cx,cy,hole,0,7);g.fill();g.globalCompositeOperation='source-over'}
+g.lineWidth=2;
+for(let i=0;i<7;i++){
+let r=R*(.35+i*.11);const off=(R*1.01-r)*e,a=t*2.4,ox=cx+Math.cos(a)*off,oy=cy+Math.sin(a)*off;
+r+=k2*(full+i*28-base);
+g.globalAlpha=1-ease((k2-.6)/.4);
+g.beginPath();
+for(let k=0;k<=72;k++){
+const u=k/72,lx=cx+(u-.5)*W*1.2*grow,ly=cy+split*((i-3)*11+Math.sin(u*4+t*2.2)*H*.05*(1-u*.4)),q=Math.PI+u*Math.PI*2;
+const x=lx+(ox+Math.cos(q)*r-lx)*m,y=ly+(oy+Math.sin(q)*r-ly)*m;
+k?g.lineTo(x,y):g.moveTo(x,y)}
+g.strokeStyle=col;g.stroke();
+if(split<1){g.globalAlpha*=1-split;g.strokeStyle='#222';g.stroke()}
+}
+g.globalAlpha=1;
+}
+if(t>=7)end();else requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// Ảnh nền mờ cho từng phần (nguồn: Wikimedia Commons)
+(()=>{
+const files=['Engineering design drawings.jpg','Drafting table.jpg','3d house model.jpg','Drafter at work.jpg','Home-made CAD workstation.jpg','3D Printed Villa Master Plan Scale Model.jpg','Ultimaker 3D Printer (16656068207).jpg','FZU 3Dprinting 1.jpg'];
+[...document.querySelectorAll('section:not(.fade)')].forEach((s,i)=>{
+const m=new Image();m.className='bg';m.alt='';m.loading='lazy';m.onerror=()=>m.remove();
+m.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(files[i%files.length].replace(/ /g,'_'))+'?width=900';
+(s.querySelector('.pin')||s).prepend(m)});
+})();
+</script>
+</body>
+</html>
